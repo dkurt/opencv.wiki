@@ -16,7 +16,15 @@ We will merge changes from "3.4" into "master" regularly (weekly/bi-weekly).
 
 ![](images/dnn.png)
 
--   DNN improvements: TBD
+-   DNN improvements
+
+  - OpenCL (FP32/FP16) and Myriad 2 (FP16) targets with Intel's Inference Engine backend. See [an installation guide](#Intel%27s-Deep-Learning-Inference-Engine-backend) for details.
+  - Import of [Intel's OpenVINO pre-trained networks](https://software.intel.com/openvino-toolkit/documentation/pretrained-models) from intermediate representation (IR).
+  - Custom layers support which let you define unimplemented layers or override
+  existing ones. Learn more in [a corresponding tutorial](https://docs.opencv.org/3.4/dc/db1/tutorial_dnn_custom_layers.html).
+  - [EAST: An Efficient and Accurate Scene Text Detector](https://arxiv.org/abs/1704.03155v2) deep learning [sample](https://github.com/opencv/opencv/blob/3.4/samples/dnn/text_detection.cpp).
+  - Add a support of YOLOv3 and image classification models from [Darknet framework](https://pjreddie.com/darknet/).
+  - Reduced top DNN's memory consumption and improvements in support of networks from TensorFlow and Keras.
 
 ![](images/rtfm.png)
 
@@ -177,9 +185,9 @@ OpenCV 3.4.1 has been just released, with further extended _dnn_ module, multipl
 
 - SSD-based models trained and retrained in [TensorFlow Object Detection API](https://github.com/tensorflow/models/tree/master/research/object_detection) can be easier imported by a single invocation of [python script](https://github.com/opencv/opencv/blob/master/samples/dnn/tf_text_graph_ssd.py) making a text graph representation. Read a [wiki page](https://github.com/opencv/opencv/wiki/TensorFlow-Object-Detection-API) for details.
 
-- Performance of pthreads backend of `cv::parallel_for_()` (which is used by default on Linux/Android, unless you installed TBB or chose OpenMP) has been greatly improved on many core machines, in particular 10-core Core i9. That let us to increase performance of DNN inference quite significantly (up to 6x) on such machines. 
+- Performance of pthreads backend of `cv::parallel_for_()` (which is used by default on Linux/Android, unless you installed TBB or chose OpenMP) has been greatly improved on many core machines, in particular 10-core Core i9. That let us to increase performance of DNN inference quite significantly (up to 6x) on such machines.
 
-- OpenCL backend has been expanded to cover more layers. The layer fusion has also been improved to increase the speed even further. It shall be reminded that in order to enable OpenCL backend (if it's available on the host machine) one should call the method `my_dnn_net.setPreferableTarget(cv::dnn::DNN_TARGET_OPENCL)` before the inference, where `my_dnn_net` is the network loaded using `cv::dnn::readNetFromCaffe()`, `cv::dnn::readNetFromTensorFlow()` etc. 
+- OpenCL backend has been expanded to cover more layers. The layer fusion has also been improved to increase the speed even further. It shall be reminded that in order to enable OpenCL backend (if it's available on the host machine) one should call the method `my_dnn_net.setPreferableTarget(cv::dnn::DNN_TARGET_OPENCL)` before the inference, where `my_dnn_net` is the network loaded using `cv::dnn::readNetFromCaffe()`, `cv::dnn::readNetFromTensorFlow()` etc.
 
 - Several bugs in various layers have been fixed; in particular, SSD priors are now computed slightly differently so that we can more accurate bounding boxes when running SSD on variable-size images.
 
@@ -354,11 +362,11 @@ opencv_dnn has been further improved and extended:
 
 ![](images/rtfm.png)
 
--   Now the [reference guide](https://docs.opencv.org/master/) includes function/method prototypes for the Python bindings, e.g. type "convexHull" in the search field and you will see the C++ declaration and the Python wrapper spec below. That was another GSoC 2017 project. Big thanks to Cartucho and Vincent Rabaud. 
+-   Now the [reference guide](https://docs.opencv.org/master/) includes function/method prototypes for the Python bindings, e.g. type "convexHull" in the search field and you will see the C++ declaration and the Python wrapper spec below. That was another GSoC 2017 project. Big thanks to Cartucho and Vincent Rabaud.
 -   [Excellent tutorial](https://docs.opencv.org/3.4.0/d9/dab/tutorial_homography.html) on how to compute and use homography matrix in OpenCV has been added. Big thanks to Catree.
 -   [The guide](https://github.com/opencv/opencv/wiki/MediaSDK-encode-decode-backend) on how to use OpenCV with Intel Media SDK in order to get hardware-accelerated video decoding/encoding has been written by Maksim Shabunin.
 -   [Another guide](https://github.com/opencv/opencv/wiki/Profiling-OpenCV-Applications) has been added a few months ago by Alexander Alekhin, but was not mentioned before, on how to profile OpenCV-based applications using Intel Tracing Technology tool.
--   Quite comprehensive set of [tutorials](https://docs.opencv.org/master/d5/d10/tutorial_js_root.html) on how to use OpenCV within a browser (via javascript bindings) has been created during GSoC 2017 
+-   Quite comprehensive set of [tutorials](https://docs.opencv.org/master/d5/d10/tutorial_js_root.html) on how to use OpenCV within a browser (via javascript bindings) has been created during GSoC 2017
 
 ![](images/github2.png)
 
@@ -476,7 +484,7 @@ OpenCV 3.3.1 with extended dnn module, most of GSoC 2017 results integrated and 
 ![](images/gsoc.png)
 
 Results of several GSoC 2017 projects have been integrated:
-  
+
   - multi-language (e.g. C++/Python/Java) tutorials by João Cartucho, mentored by Vincent Rabaud
   - AKAZE acceleration by Jiri Horner, mentored by Bence Magyar
   - End-to-end text detection and recognition by Suman Kumar Ghosh, mentored by Prasanna Krishnasamy
@@ -485,7 +493,7 @@ Results of several GSoC 2017 projects have been integrated:
 
 One of GSoC 2017 projects that deserves a dedicated section in the change log:
 
-- Javascript interface to OpenCV (via Emscripten technology) and interactive Web-based OpenCV tutorials by Gang Song and Congxiang Pan. This small yet powerful team was supervised by Sajjad Taheri, Ningxin Hu and Mohammad R Haghighat. 
+- Javascript interface to OpenCV (via Emscripten technology) and interactive Web-based OpenCV tutorials by Gang Song and Congxiang Pan. This small yet powerful team was supervised by Sajjad Taheri, Ningxin Hu and Mohammad R Haghighat.
 
 ![](images/dnn.png)
 
